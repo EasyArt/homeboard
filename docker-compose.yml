@@ -1,0 +1,21 @@
+services:
+  homeboard:
+    build: .
+    image: homeboard:latest
+    container_name: homeboard
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      TZ: Europe/Berlin
+      # Optional: Admin beim ersten Start automatisch anlegen
+      # (sonst erscheint beim ersten Aufruf ein Einrichtungs-Dialog)
+      # ADMIN_USER: admin
+      # ADMIN_PASSWORD: ein-langes-passwort
+      # Hinter einem Reverse Proxy (Zoraxy, Traefik, NPM …) auf "true" setzen,
+      # damit die Login-Sperre die echte Client-IP verwendet:
+      # TRUST_PROXY: "true"
+    volumes:
+      - ./data:/data
+      # Optional: Docker-Widget und Container-Status pro Dienst (nur lesend)
+      # - /var/run/docker.sock:/var/run/docker.sock:ro
